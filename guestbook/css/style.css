@@ -1,0 +1,437 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --pink: #f4c3cc;          /* the colour of the rectangles: board, buttons, pop-ups */
+  --pink-deep: #e3a6b3;     /* borders / pressed state */
+  --pink-soft: #f9dbe1;     /* scrollbar track, entries */
+  --ink: #3b2b2b;           /* handwriting colour */
+  --ink-soft: #7a6262;
+  --cream: #f6eddf;
+  --taupe: #c4a8a4;
+
+  --font-title: "Mrs Saint Delafield", "Snell Roundhand", "Brush Script MT", cursive;
+  --font-hand: "Reenie Beanie", "Segoe Print", "Bradley Hand", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: var(--font-hand);
+
+  background-image: url('../assets/plaid-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+/* ---------- Page column (mobile first) ---------- */
+.page {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(48px, 15vh, 120px) 5.5% 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0 0 clamp(8px, 2vh, 18px);
+  text-align: center;
+  font-family: 'Fleur De Leah', cursive;
+  font-weight: 400;
+  font-size: clamp(44px, 14vw, 62px);
+  line-height: 1;
+  color: #4F3C39;
+}
+
+/* ---------- Message rectangle ---------- */
+.board {
+  position: relative;
+  width: 100%;
+  height: clamp(210px, 34vh, 300px);
+  background: var(--pink);
+  border-radius: 12px 8px 8px 28px;
+  box-shadow: inset 0 0 22px rgba(255, 255, 255, .25), 0 0 0 1px rgba(255, 255, 255, .45);
+  overflow: hidden;
+}
+
+.board__scroll {
+  position: absolute;
+  inset: 0;
+  padding: 12px 34px 12px 14px;   /* right padding leaves room for the scrollbar */
+  overflow-y: scroll;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;           /* hide native bar, we draw our own */
+  -ms-overflow-style: none;
+  outline: none;
+}
+.board__scroll::-webkit-scrollbar { display: none; }
+.board__scroll:focus-visible { box-shadow: inset 0 0 0 2px var(--pink-deep); border-radius: inherit; }
+
+.board__empty {
+  margin: 18px 0;
+  text-align: center;
+  font-size: 26px;
+  color: var(--ink-soft);
+}
+
+.entry {
+  margin: 0 0 9px;
+  padding: 5px 10px 7px;
+  background: rgba(255, 255, 255, .32);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: #4F3C39;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+.entry__name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1;
+}
+.entry__date { font-size: 10px; color: var(--ink-soft); white-space: nowrap; }
+.entry__text { margin: 2px 0 0; font-size: 10px; line-height: 1.02; white-space: pre-wrap; }
+
+/* Custom scrollbar (inside the rectangle) */
+.sb {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  bottom: 14px;
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.sb__btn {
+  flex: 0 0 18px;
+  width: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+.sb__btn svg { width: 11px; height: 9px; fill: var(--pink-soft); stroke: var(--pink-deep); stroke-width: 1; }
+.sb__btn:hover svg { fill: #fff; }
+.sb__track {
+  position: relative;
+  flex: 1 1 auto;
+  width: 12px;
+  background: rgba(255, 255, 255, .28);
+  border-radius: 6px;
+  touch-action: none;
+}
+.sb__thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  min-height: 26px;
+  background: var(--pink-soft);
+  border: 1.5px solid var(--pink-deep);
+  border-radius: 6px;
+  cursor: grab;
+  touch-action: none;
+}
+.sb__thumb:active { cursor: grabbing; }
+.sb--off { opacity: .45; pointer-events: none; }
+
+/* ---------- Form ---------- */
+.sign {
+  margin: clamp(14px, 3vh, 26px) 0 6px;
+  font-family:  'Inspiration', cursive;
+  font-weight: 400;
+  font-size: clamp(34px, 10vw, 44px);
+  line-height: 1;
+  letter-spacing: .01em;
+  color: #4F3C39;
+}
+
+.form { position: relative; width: 100%; }
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.field label {
+  flex: 0 0 auto;
+  font-size: clamp(26px, 7.5vw, 32px);
+  line-height: 1;
+  padding-bottom: 2px;
+  font-family: 'Inspiration', cursive;
+color: #4F3C39;
+}
+.field input,
+.field textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  font-family: Arial, sans-serif;
+font-size: 14px;
+line-height: 1.4;
+  color: var(--ink);
+  background:#F3D6D8;
+  border: 0;
+  border-bottom: 2px solid var(--pink-deep);
+  border-radius: 3px 3px 0 0;
+  padding: 4px 8px 3px;
+  outline: none;
+}
+.field input { height: 34px; }
+.field textarea { resize: none; height: 66px; display: block; }
+.field input:focus,
+.field textarea:focus {
+  background: #F3D6D8;
+  border-bottom-color: var(--ink);
+}
+
+.count {
+  position: absolute;
+  right: 2px;
+  bottom: -17px;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+.count.is-over { color: #a3283f; }
+
+.hp {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Buttons (same pink as the rectangles) ---------- */
+.btn {
+  display: inline-block;
+  margin: 6px 0 0 auto;
+  padding: 4px 26px 5px;
+  font-family: var(--font-hand);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--pink);
+  border: 2px solid var(--pink-deep);
+  border-radius: 8px 8px 8px 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .08s ease, background-color .15s ease;
+}
+.form .btn { display: block; }
+.btn:hover { background: #f8cdd5; }
+.btn:active { transform: translateY(1px); background: var(--pink-deep); }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+/* ---------- Stick figure ---------- */
+.zoe {
+  width: min(82%, 320px);
+  margin: 6px 0 0 auto;
+  pointer-events: none;
+}
+.zoe svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- Y2K Pixel Pop-up ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(79, 60, 57, 0.35);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__box {
+  position: relative;
+  width: min(100%, 310px);
+  padding: 48px 20px 22px;
+  text-align: center;
+
+  background: #F3D6D8;
+  border: 4px solid #4F3C39;
+  border-radius: 0;
+
+  box-shadow:
+    4px 4px 0 #4F3C39,
+    inset 0 0 0 3px #E3A6B3;
+
+  animation: pop 0.2s ease-out;
+}
+
+/* Pink title bar */
+.modal__box::before {
+  content: "message frm zoe ♥";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 29px;
+  padding: 3px 8px;
+
+  box-sizing: border-box;
+  background: #E3A6B3;
+  border-bottom: 3px solid #4F3C39;
+
+  color: #4F3C39;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Window controls */
+.modal__box::after {
+  content: "−  □  ×";
+  position: absolute;
+  top: 4px;
+  right: 7px;
+
+  color: #4F3C39;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Heading */
+.modal__box h3 {
+  margin: 0 0 12px;
+  color: #4F3C39;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Message */
+.modal__box p {
+  margin: 0 0 20px;
+  color: #4F3C39;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Button */
+.modal__box .btn {
+  display: inline-block;
+  margin: 0 auto;
+  padding: 7px 22px;
+
+  background: #E3A6B3;
+  color: #4F3C39;
+
+  border: 3px solid #4F3C39;
+  border-radius: 0;
+
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: bold;
+
+  box-shadow: 3px 3px 0 #4F3C39;
+  cursor: pointer;
+}
+
+.modal__box .btn:hover {
+  background: #F9E8EA;
+}
+
+.modal__box .btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 700px) {
+  .page { padding-top: clamp(60px, 12vh, 120px); max-width: 460px; }
+  .board { height: clamp(240px, 36vh, 320px); }
+}
+.field input {
+  background: #F3D6D8;
+}
+#submitBtn {
+  background: #F3D6D8;
+  color: #4F3C39;
+  border: 3px solid #4F3C39;
+  border-radius: 0;
+  padding: 10px 28px;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow:
+    3px 3px 0 #4F3C39,
+    6px 6px 0 rgba(79, 60, 57, 0.25);
+  cursor: pointer;
+  image-rendering: pixelated;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+#submitBtn:hover {
+  background: #edc0c8;
+}
+
+#submitBtn:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+.count {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #4F3C39;
+}
+@media (max-width: 600px) {
+  html {
+    min-height: 100%;
+    background: url('../assets/plaid-background.jpg') center top / cover repeat-y;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: transparent;
+  }
+}

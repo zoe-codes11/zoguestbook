@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>guest book</title>
+  <meta name="theme-color" content="#f3c3cc">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Inspiration&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+
+    <h1 class="title">guest book</h1>
+
+    <!-- Message container with custom scrollbar -->
+    <section class="board" aria-label="Guestbook messages">
+      <div class="board__scroll" id="messages" tabindex="0" role="log" aria-live="polite">
+        <p class="board__empty" id="emptyState">loading messages...</p>
+      </div>
+
+      <div class="sb" id="scrollbar" aria-hidden="true">
+        <button type="button" class="sb__btn" id="sbUp" tabindex="-1" aria-label="Scroll up">
+          <svg viewBox="0 0 10 8"><path d="M5 1 9 7H1z"/></svg>
+        </button>
+        <div class="sb__track" id="sbTrack">
+          <div class="sb__thumb" id="sbThumb"></div>
+        </div>
+        <button type="button" class="sb__btn" id="sbDown" tabindex="-1" aria-label="Scroll down">
+          <svg viewBox="0 0 10 8"><path d="M5 7 1 1h8z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <h2 class="sign">Sign my Guestbook</h2>
+
+    <form class="form" id="guestForm" novalidate autocomplete="off">
+      <div class="field">
+        <label for="name">name:</label>
+        <input type="text" id="name" name="name" maxlength="11" autocomplete="nickname" spellcheck="false">
+        <span class="count" id="nameCount">0/11</span>
+      </div>
+
+      <div class="field field--message">
+        <label for="message">message:</label>
+        <textarea id="message" name="message" rows="2"></textarea>
+        <span class="count" id="msgCount">0/45 words</span>
+      </div>
+
+      <!-- Honeypot: real visitors never see or fill this -->
+      <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="btn" id="submitBtn">submit</button>
+    </form>
+
+
+  </main>
+
+  <!-- Pop-up (confirmation / errors) -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <button type="button" class="btn" id="modalClose">ok</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
